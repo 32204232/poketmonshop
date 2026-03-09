@@ -1,0 +1,25 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String   // 상품명 (예: 이브이 히어로즈 박스)
+  slug        String   @unique // URL 주소용 (eevee-heroes-box)
+  description String   @db.Text
+  price       Decimal  @db.Decimal(10, 2) // 달러 결제 고려
+  stock       Int      @default(0)
+  category    String   // Booster Box, Single Pack 등
+  images      String   @db.Text // 이미지 URL을 쉼표로 구분해서 저장
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([category])
+}
