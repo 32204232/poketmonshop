@@ -1,4 +1,5 @@
 import { Product } from "@prisma/client";
+import Link from "next/link"; // 페이지 이동을 위한 Link 컴포넌트 추가
 
 interface ProductTableProps {
   products: Product[];
@@ -14,6 +15,7 @@ export default function ProductTable({ products }: ProductTableProps) {
             <th className="px-4 py-3 text-left font-semibold">카테고리</th>
             <th className="px-4 py-3 text-right font-semibold">가격</th>
             <th className="px-4 py-3 text-right font-semibold">재고</th>
+            <th className="px-4 py-3 text-right font-semibold">관리</th> {/* 관리 헤더 추가 */}
           </tr>
         </thead>
         <tbody className="divide-y">
@@ -27,11 +29,21 @@ export default function ProductTable({ products }: ProductTableProps) {
               <td className="px-4 py-3 text-right font-semibold">
                 {product.stock.toLocaleString()}개
               </td>
+              <td className="px-4 py-3 text-right">
+                {/* 수정 페이지로 이동하는 링크 추가 */}
+                <Link 
+                  href={`/admin/products/${product.id}/edit`} 
+                  className="text-blue-500 hover:text-blue-700 hover:underline text-xs font-medium"
+                >
+                  수정
+                </Link>
+              </td>
             </tr>
           ))}
           {products.length === 0 && (
             <tr>
-              <td colSpan={4} className="px-4 py-10 text-center text-gray-400">
+              {/* 컬름이 5개로 늘어났으므로 colSpan을 5로 수정 */}
+              <td colSpan={5} className="px-4 py-10 text-center text-gray-400">
                 등록된 상품이 없습니다.
               </td>
             </tr>
